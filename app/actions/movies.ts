@@ -211,7 +211,7 @@ export const getRecommendationsFromPromptAction = async (prompt: string) => {
         - keywords: string[] (thematic tags for scoring, e.g. ["entrepreneur", "growth", "marketing"])`,
       },
     ],
-    model: "llama-3.3-70b-versatile",
+    model: "openai/gpt-oss-120b",
     response_format: { type: "json_object" },
   });
 
@@ -366,7 +366,7 @@ async function aiReRankAndReason(candidates: any[], context: any) {
 
   const completion = await groq.chat.completions.create({
     messages: [{ role: "user", content: prompt }],
-    model: "llama-3.3-70b-versatile",
+    model: "openai/gpt-oss-120b",
     response_format: { type: "json_object" },
   });
 
